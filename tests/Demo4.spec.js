@@ -49,12 +49,12 @@ for(let i=0;i<count;i++){
       {
        const text= await dropdown.locator("button").nth(i).textContent();
      //iteration will come till India text   
-     if(text.includes(" India")) 
+     if(text === " India") 
       {
        await dropdown.locator("button").nth(i).click();
        break;
      }
-   }
+   } 
 //await page.pause();
 
 
