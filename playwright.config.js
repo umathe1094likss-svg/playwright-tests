@@ -26,6 +26,9 @@ const config={
       use: {
       browserName: 'chromium',
       headless: false,
+      screenshot: 'on',
+      trace: 'on',
+      
       },
     //headless false asel tr terminal madhe headed no need
 //now this expect timeoit will use for expect assestion which we used in script for validation

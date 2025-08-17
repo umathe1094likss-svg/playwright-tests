@@ -19,4 +19,12 @@ await page.locator(".radiotextsty").last().click();
  await page.locator("#terms").uncheck();
  //we don't have direct method to checked so we have alternative option check uncheck assertion 
   expect (await page.locator("#terms").isChecked()).toBeFalsy();
+
+//verify Blinking text/link
+//will use one assertion to verify that blinking link have or not  for that will use below assertion
+//await page.locator().toHaveAttribute("attribute", "value");
+const AttributeLink =page.locator("[href='https://rahulshettyacademy.com/documents-request']");
+await expect (AttributeLink).toHaveAttribute("class", "blinkingText");
 });
+
+

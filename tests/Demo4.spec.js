@@ -1,72 +1,74 @@
 const { test, expect } = require('@playwright/test');
  
-test.only('Client App login', async ({ page }) => {
-   //js file- Login js, DashboardPage
-   const email1 = "anshika@gmail.com";
-   const productName = 'ZARA COAT 3';
-   const products = page.locator(".card-body");
-   await page.goto("https://rahulshettyacademy.com/client");
+test('End to end flow', async ({ page }) => {
+   const product = page.locator(".card-body");
+   const ProductName = "ZARA COAT 3";
+const email1= page.locator("#userEmail");
+const pas= page.locator("#userPassword");
+await page.goto("https://rahulshettyacademy.com/client");
+await email1.fill("Joh@gmail.com");
+await pas.fill("Pass@123456");
+await page.locator("#login").click();
+//we are grabbing text all item so need to add below step
+await page.waitForLoadState('networkidle');
+//even this is not enogh so add waitfor() will wait at least till 1st cart due to more traffic
+await page.locator(".card-body b").first().waitFor();
+const count =await product.count();
+console.log(count);
+for(let i=0;i<count;i++){
 
-       await page.locator("#userEmail").fill(email1);
-   await page.locator("#userPassword").fill("Iamking@000");
-   await page.locator("[value='Login']").click();
-   await page.waitForLoadState('networkidle');
-   await page.locator(".card-body b").first().waitFor();
-   const titles = await page.locator(".card-body b").allTextContents();
-   console.log(titles); 
-   const count = await products.count();
-   for (let i = 0; i < count; ++i) {
-      if (await products.nth(i).locator("b").textContent() === productName) {
-         //add to cart
-         await products.nth(i).locator("text= Add To Cart").click();
-         break;
-      }
-   }
- // click on cart button 
-   await page.locator("[routerlink*='cart']").click();
+   //parent to child    
+   if(await product.nth(i).locator("b").textContent()==ProductName){
+
+    //add to cart
+      await product.nth(i).locator("text=Add To Cart").click();
+      break;
+   } 
+}
    //await page.pause();
- 
-   await page.locator("div li").first().waitFor();
 
-   //It is check if zara 3 is visible in cart 
-   const bool = await page.locator("h3:has-text('ZARA COAT 3')").isVisible();
+   await page.locator("[routerlink*='dashboard/cart']").click();
+    expect (await page.locator(" h3:has-text('Zara Coat 4')").isVisible());
+    //or
+
+   //sometime isvisible will failed due to number of card added item taking time to load 
+   //so need to add wait untill li get loaded (li locator which is in list item)
+   await page.locator("div li").first().waitFor();   //wait until li items loaded
+    const bool= expect (await page.locator(" h3:has-text('Zara Coat 4')").isVisible());
    expect(bool).toBeTruthy();
-   await page.locator("text=Checkout").click();
- 
-  await page.getByPlaceholder('Select Country').pressSequentially("ind", { delay: 150 }) 
-   const dropdown = page.locator(".ta-results");
-   await dropdown.waitFor();
-   const optionsCount = await dropdown.locator("button").count();
-   for (let i = 0; i < optionsCount; ++i) {
-      const text = await dropdown.locator("button").nth(i).textContent();
-      if (text === " India") {
-         await dropdown.locator("button").nth(i).click();
-         break;
-      }
-   }
- 
-   expect(page.locator(".user__name [type='text']").first()).toHaveText(email);
-   await page.locator(".action__submit").click();
 
-   await expect(page.locator(".hero-primary")).toHaveText(" Thankyou for the order. ");
-   const orderId = await page.locator(".em-spacer-1 .ng-star-inserted").textContent();
-   console.log(orderId);
- 
-   await page.locator("button[routerlink*='myorders']").click();
-   await page.locator("tbody").waitFor();
-   const rows = await page.locator("tbody tr");
- 
- 
-   for (let i = 0; i < await rows.count(); ++i) {
-      const rowOrderId = await rows.nth(i).locator("th").textContent();
-      if (orderId.includes(rowOrderId)) {
-         await rows.nth(i).locator("button").first().click();
-         break;
-      }
+   await page.locator("text=Checkout").click();
+   //attribute=value syntax
+   await page.locator("[placeholder='Select Country']").pressSequentially("Ind", {delay:100});
+   const dropdown= await page.locator(".ta-results");
+      //add wait to load the autcomplete drodown
+   await dropdown.waitFor();
+//Inside selected Ind dropdown we have options.will search only perticular dropdown 
+   const options= await dropdown.locator("button").count();
+   for(let i=0;i<options; ++i)
+      {
+       const text= await dropdown.locator("button").nth(i).textContent();
+     //iteration will come till India text   
+     if(text.includes(" India")) 
+      {
+       await dropdown.locator("button").nth(i).click();
+       break;
+     }
    }
-   const orderIdDetails = await page.locator(".col-text").textContent();
-   expect(orderId.includes(orderIdDetails)).toBeTruthy();
- 
+//await page.pause();
+
+
+
+
+
+
+
+
+
+
+
+
+
 });
- 
+
 

@@ -32,7 +32,7 @@ await page.locator ("[value = 'Login']").click();
 await page.waitForLoadState('networkidle');// to idle the network
 
 //but somtime might not work Alternation option
-await page.locator(".caed-body b").first().waitFor();
+await page.locator(".card-body b").first().waitFor();
 const AllTitle= (await page.locator(".card-body b").allTextContents()); 
 console.log(AllTitle); 
  

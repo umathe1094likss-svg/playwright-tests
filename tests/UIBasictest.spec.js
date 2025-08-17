@@ -7,8 +7,8 @@ const {test, expect} = require('@playwright/test');
 //in new version of js we have to put => instead of function 
 test('My First Playwright', async ({browser})=>
 {
-const context= browser.newContext();
-(await context).newPage //it will be like that but will store in new variable and then wil add await so
+   
+const context= await browser.newContext();
 const page= await context.newPage();
 //this above new page will create actual new page 
 //now in fresh instant we open page now next is 
