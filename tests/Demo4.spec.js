@@ -3,6 +3,11 @@ const { test, expect } = require('@playwright/test');
 test('End to end flow', async ({ page }) => {
    const product = page.locator(".card-body");
    const ProductName = "ZARA COAT 3";
+   const emaill= "Joh@gmail.com";
+ const cvv=page.locator("input[type='text'].input.txt").nth(1);
+ //const Thankyoutext= page.locator("text= Thankyou for the order.")
+
+
 const email1= page.locator("#userEmail");
 const pas= page.locator("#userPassword");
 await page.goto("https://rahulshettyacademy.com/client");
@@ -56,16 +61,16 @@ for(let i=0;i<count;i++){
      }
    } 
 //await page.pause();
+ expect (page.locator(".user__name [type='text']").first()).toHaveText(emaill);
+ await cvv.fill("123");
+ await page.waitForTimeout(1500);
+ await page.locator("text=Place Order").click();
+ 
+ const thautext=await page.locator(".hero-primary").textContent();
+ //or we can use to verify
+ console.log(thautext);
 
-
-
-
-
-
-
-
-
-
+ 
 
 
 
